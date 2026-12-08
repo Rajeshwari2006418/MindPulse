@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Improvement Center — MindPulse AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<!-- ============ NAVBAR ============ -->
+<nav class="navbar navbar-expand-lg navbar-mindpulse fixed-top">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="{{ url_for('index') }}">
+      <span class="brand-mark"><i class="fa-solid fa-brain"></i></span>
+      <span class="navbar-brand-text">MindPulse<span> AI</span></span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav mx-auto my-2 my-lg-0">
+        <li class="nav-item"><a class="nav-link nav-link-mindpulse" href="{{ url_for('index') }}">Home</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-mindpulse" href="{{ url_for('auth.assessment') }}">Assessment</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-mindpulse" href="{{ url_for('auth.dashboard') }}">Dashboard</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-mindpulse active" href="{{ url_for('auth.improvement_center') }}">Improvement Center</a></li>
+      </ul>
+      <div class="d-flex gap-2">
+        <a href="{{ url_for('auth.login') }}" class="btn btn-ghost-sm">Sign in</a>
+        <a href="{{ url_for('auth.assessment') }}" class="btn btn-brand btn-sm">Start free <i class="fa-solid fa-arrow-right ms-1"></i></a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<section class="py-5" style="margin-top:76px;">
+  <div class="container">
+
+    <!-- ===== WHAT-IF SIMULATOR ===== -->
+    <div class="text-center mb-4">
+      <span class="eyebrow-pill"><i class="fa-solid fa-sliders"></i> WHAT-IF SIMULATOR</span>
+      <h1 class="heading-font mt-3">Move the sliders. See your future.</h1>
+    </div>
+
+    <div class="row g-4 mb-5">
+      <div class="col-lg-7">
+        <div class="surface-card p-4 h-100">
+          <h3 class="h5 mb-4">Adjust your habits</h3>
+
+          <div class="mb-4">
+            <div class="d-flex justify-content-between"><label class="field-label">Sleep Hours</label><span class="value-pill" id="sleepValWi">7 h</span></div>
+            <input type="range" id="whatifSleep" class="form-range" min="3" max="10" step="0.5" value="7" data-sync="#sleepValWi" data-suffix=" h">
+          </div>
+          <div class="mb-4">
+            <div class="d-flex justify-content-between"><label class="field-label">Study Hours</label><span class="value-pill" id="studyValWi">5 h</span></div>
+            <input type="range" id="whatifStudy" class="form-range" min="0" max="10" step="0.5" value="5" data-sync="#studyValWi" data-suffix=" h">
+          </div>
+          <div class="mb-2">
+            <div class="d-flex justify-content-between"><label class="field-label">Exercise Minutes</label><span class="value-pill" id="exerciseValWi">30 min</span></div>
+            <input type="range" id="whatifExercise" class="form-range" min="0" max="90" step="5" value="30" data-sync="#exerciseValWi" data-suffix=" min">
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="d-flex flex-column gap-3 h-100">
+          <div class="surface-card p-4">
+            <span class="muted small">CURRENT</span>
+            <h2 class="mb-0">62</h2>
+            <small class="muted">Productivity score</small>
+          </div>
+          <div class="p-4 rounded-4 text-white flex-fill bg-gradient-brand">
+            <span class="text-white-50 small">PREDICTED</span>
+            <div class="d-flex align-items-baseline gap-2">
+              <h2 class="mb-0 text-white" id="whatifPredicted">78</h2>
+              <span class="badge bg-white text-dark" id="whatifImprovement">+16</span>
+            </div>
+            <small class="text-white-50">Future productivity score</small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== RECOVERY PLAN ===== -->
+    <div class="text-center mb-4">
+      <span class="eyebrow-pill"><i class="fa-solid fa-route"></i> 7-DAY RECOVERY PLAN</span>
+      <h2 class="heading-font mt-3">A roadmap shaped to you</h2>
+      <p class="text-muted-2">Bite-size daily moves generated from your data — no overwhelm, just progress.</p>
+    </div>
+
+    <div class="mx-auto mb-5" style="max-width:720px;">
+      <div class="d-flex gap-3 align-items-start mb-3">
+        <span class="badge rounded-circle bg-gradient-brand text-white" style="width:34px;height:34px;display:flex;align-items:center;justify-content:center;">D1</span>
+        <div class="surface-card p-3 flex-fill d-flex justify-content-between align-items-center" style="border-color:var(--purple);">
+          <div><i class="fa-solid fa-moon me-2" style="color:var(--purple);"></i><strong>Reset your sleep schedule</strong><br><small class="text-muted-2">Lights out by 11 PM. No screens 30 min before bed.</small></div>
+          <span class="badge rounded-pill bg-gradient-brand text-white">Start Today</span>
+        </div>
+      </div>
+      <div class="d-flex gap-3 align-items-start mb-3">
+        <span class="badge rounded-circle" style="width:34px;height:34px;display:flex;align-items:center;justify-content:center; background:var(--lavender-bg); color:var(--purple-dark);">D2</span>
+        <div class="surface-card p-3 flex-fill d-flex justify-content-between align-items-center">
+          <div><i class="fa-solid fa-phone me-2" style="color:var(--purple);"></i><strong>Cut phone time by 1 hour</strong><br><small class="text-muted-2">Move 3 apps off the home screen. Grayscale after 9 PM.</small></div>
+          <i class="fa-solid fa-chevron-right text-muted"></i>
+        </div>
+      </div>
+      <div class="d-flex gap-3 align-items-start mb-3">
+        <span class="badge rounded-circle" style="width:34px;height:34px;display:flex;align-items:center;justify-content:center; background:var(--lavender-bg); color:var(--purple-dark);">D3</span>
+        <div class="surface-card p-3 flex-fill d-flex justify-content-between align-items-center">
+          <div><i class="fa-solid fa-bullseye me-2" style="color:var(--purple);"></i><strong>Deep-work study session</strong><br><small class="text-muted-2">Two 50-min Pomodoros on your hardest subject.</small></div>
+          <i class="fa-solid fa-chevron-right text-muted"></i>
+        </div>
+      </div>
+      <div class="d-flex gap-3 align-items-start mb-3">
+        <span class="badge rounded-circle" style="width:34px;height:34px;display:flex;align-items:center;justify-content:center; background:var(--lavender-bg); color:var(--purple-dark);">D4</span>
+        <div class="surface-card p-3 flex-fill d-flex justify-content-between align-items-center">
+          <div><i class="fa-solid fa-person-running me-2" style="color:var(--purple);"></i><strong>Move your body 30 min</strong><br><small class="text-muted-2">Brisk walk or light gym session — anything counts.</small></div>
+          <i class="fa-solid fa-chevron-right text-muted"></i>
+        </div>
+      </div>
+      <div class="d-flex gap-3 align-items-start mb-3">
+        <span class="badge rounded-circle" style="width:34px;height:34px;display:flex;align-items:center;justify-content:center; background:var(--lavender-bg); color:var(--purple-dark);">D5</span>
+        <div class="surface-card p-3 flex-fill d-flex justify-content-between align-items-center">
+          <div><i class="fa-solid fa-check me-2" style="color:var(--purple);"></i><strong>Tackle backlog</strong><br><small class="text-muted-2">Clear two delayed assignments. Stop the snowball.</small></div>
+          <i class="fa-solid fa-chevron-right text-muted"></i>
+        </div>
+      </div>
+      <div class="d-flex gap-3 align-items-start mb-3">
+        <span class="badge rounded-circle" style="width:34px;height:34px;display:flex;align-items:center;justify-content:center; background:var(--lavender-bg); color:var(--purple-dark);">D6</span>
+        <div class="surface-card p-3 flex-fill d-flex justify-content-between align-items-center">
+          <div><i class="fa-regular fa-square me-2" style="color:var(--purple);"></i><strong>Recharge &amp; reflect</strong><br><small class="text-muted-2">Plan next week. Journal three wins.</small></div>
+          <i class="fa-solid fa-chevron-right text-muted"></i>
+        </div>
+      </div>
+      <div class="d-flex gap-3 align-items-start">
+        <span class="badge rounded-circle" style="width:34px;height:34px;display:flex;align-items:center;justify-content:center; background:var(--lavender-bg); color:var(--purple-dark);">D7</span>
+        <div class="surface-card p-3 flex-fill d-flex justify-content-between align-items-center">
+          <div><i class="fa-solid fa-wand-magic-sparkles me-2" style="color:var(--purple);"></i><strong>Run a fresh AI check-in</strong><br><small class="text-muted-2">Re-take the assessment to lock in progress.</small></div>
+          <i class="fa-solid fa-chevron-right text-muted"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== GOAL TRACKER ===== -->
+    <div class="text-center mb-4">
+      <span class="eyebrow-pill"><i class="fa-solid fa-flag-checkered"></i> GOAL TRACKER</span>
+      <h2 class="heading-font mt-3">Keep your goals in view</h2>
+    </div>
+    <div class="row g-4 mb-5">
+      <div class="col-md-4">
+        <div class="surface-card p-4 h-100">
+          <div class="d-flex justify-content-between mb-2"><strong class="small">Sleep 7+ hours nightly</strong><span class="small fw-bold" style="color:var(--success);">5/7 days</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:71%; background:var(--success);"></div></div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="surface-card p-4 h-100">
+          <div class="d-flex justify-content-between mb-2"><strong class="small">Phone under 2h / day</strong><span class="small fw-bold" style="color:var(--warning);">3/7 days</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:43%; background:var(--warning);"></div></div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="surface-card p-4 h-100">
+          <div class="d-flex justify-content-between mb-2"><strong class="small">30 min daily exercise</strong><span class="small fw-bold" style="color:var(--purple-dark);">6/7 days</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:86%; background:var(--purple);"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== STUDENT TWIN ANALYSIS ===== -->
+    <div class="surface-card p-4 mb-5">
+      <span class="eyebrow-pill mb-3"><i class="fa-solid fa-people-group"></i> STUDENT TWIN ANALYSIS</span>
+      <h3 class="heading-font mt-2 mb-3">Students similar to you</h3>
+      <div class="row g-3 align-items-center">
+        <div class="col-md-6">
+          <div class="d-flex justify-content-between small mb-1"><span>Average Productivity</span><strong>72</strong></div>
+          <div class="bar-track"><div class="bar-fill" style="width:72%; background:var(--text-soft);"></div></div>
+        </div>
+        <div class="col-md-6">
+          <div class="d-flex justify-content-between small mb-1"><span>Your Productivity</span><strong class="gradient-text">58</strong></div>
+          <div class="bar-track"><div class="bar-fill" style="width:58%; background:var(--gradient);"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== ACHIEVEMENT BADGES ===== -->
+    <div class="text-center mb-4">
+      <span class="eyebrow-pill"><i class="fa-solid fa-award"></i> ACHIEVEMENT BADGES</span>
+      <h2 class="heading-font mt-3">Milestones you've unlocked</h2>
+    </div>
+    <div class="row g-3 mb-3 text-center">
+      <div class="col-4 col-md-2">
+        <div class="badge-tile surface-card earned"><div class="ic"><i class="fa-solid fa-moon"></i></div><small class="fw-semibold">Sleep Streak</small></div>
+      </div>
+      <div class="col-4 col-md-2">
+        <div class="badge-tile surface-card earned"><div class="ic"><i class="fa-solid fa-book"></i></div><small class="fw-semibold">7-Day Study</small></div>
+      </div>
+      <div class="col-4 col-md-2">
+        <div class="badge-tile surface-card earned"><div class="ic"><i class="fa-solid fa-fire"></i></div><small class="fw-semibold">Burnout Buster</small></div>
+      </div>
+      <div class="col-4 col-md-2">
+        <div class="badge-tile surface-card locked"><div class="ic"><i class="fa-solid fa-lock"></i></div><small class="fw-semibold">Focus Master</small></div>
+      </div>
+      <div class="col-4 col-md-2">
+        <div class="badge-tile surface-card locked"><div class="ic"><i class="fa-solid fa-lock"></i></div><small class="fw-semibold">Early Riser</small></div>
+      </div>
+      <div class="col-4 col-md-2">
+        <div class="badge-tile surface-card locked"><div class="ic"><i class="fa-solid fa-lock"></i></div><small class="fw-semibold">Top 10%</small></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
